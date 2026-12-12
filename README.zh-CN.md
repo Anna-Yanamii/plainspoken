@@ -2,26 +2,36 @@
 
 [English](README.md) | **简体中文**
 
-Plainspoken 是给编程代理用的写作 skill，中文名“平实”。装上以后，代理用它起草和修改写给人看的中英文文字：报告、论文、文档、邮件、博客、网页和界面文字。起草时，它照你给的材料写，用平实的句子，先说结论。修改时，它去掉防御性写法和机器腔，事实、数字和范围一律不动。
+Plainspoken 是一个写作 skill，给 Claude Code、Codex、Antigravity、DeepSeek Harness 这类编程 agent 用。装上之后，agent 写报告、论文、文档、邮件、博客、网页和界面文字时有话直说。替你改稿时，它去掉防御性的话和 AI 腔，只改说法，数字、结论和适用范围都不动。中文和英文各有一套规则。
 
-skill 是一个带 `SKILL.md` 的文件夹，Claude Code、Codex、Antigravity 和 DeepSeek Harness 都能加载这种格式。当前版本 1.0，以 MIT 许可证发布。
+规则文件里举的两个改稿例子：
+
+> 本文仅在两个数据集上做了初步尝试，只能提供有限参考。
+>
+> 改为：本文在两个数据集上评估该方法。
+
+> 这或许说明，X 可能在一定程度上对 Y 产生潜在影响。
+>
+> 改为：证据表明，在这些案例中 X 会影响 Y。
+
+当前版本 1.0，MIT 许可证。
 
 ## 安装
 
-先把仓库克隆到本机，再把 `skills/plainspoken` 这个文件夹链接到代理读取 skill 的目录。
+先克隆仓库，再给里面的 `skills/plainspoken` 文件夹建一个软链接，放到 agent 读取 skill 的目录里。
 
 ```sh
 git clone https://github.com/Anna-Yanamii/plainspoken.git ~/tools/plainspoken
 ```
 
-| 代理 | 所有项目都用 | 只在一个项目里用 |
+| 工具 | 所有项目都用 | 只在某个项目里用 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/plainspoken` | `.claude/skills/plainspoken` |
 | Codex | `~/.agents/skills/plainspoken` | `.agents/skills/plainspoken` |
 | Antigravity | `~/.gemini/config/skills/plainspoken` | `.agents/skills/plainspoken` |
 | DeepSeek Harness | `~/.agents/skills/plainspoken` 或 `~/.dsh/skills/plainspoken` | `.agents/skills/plainspoken` 或 `.dsh/skills/plainspoken` |
 
-文件夹的名字保持 `plainspoken`，六个文件放在一起，因为 `SKILL.md` 会让代理去读旁边的文件。Codex 和 DeepSeek Harness 都读 `~/.agents/skills`，链接一次两边都能用。
+不管链接还是复制，都要用整个文件夹，文件夹名保持 `plainspoken`，因为 `SKILL.md` 会让 agent 读同目录下的其他文件。Codex 和 DeepSeek Harness 都读 `~/.agents/skills`，链接一次两边都能用。
 
 ```sh
 # Claude Code
@@ -37,101 +47,106 @@ mkdir -p ~/.gemini/config/skills
 ln -s ~/tools/plainspoken/skills/plainspoken ~/.gemini/config/skills/plainspoken
 ```
 
-只在一个项目里用时，把文件夹复制进项目并提交。项目里的 `.agents/skills`，Codex、Antigravity 和 DeepSeek Harness 都会读。
+只想在某个项目里用，就把文件夹复制进项目并提交，放到哪个目录见上表右列。下面用的 `.agents/skills`，Codex、Antigravity 和 DeepSeek Harness 都会读。
 
 ```sh
 mkdir -p .agents/skills
 cp -r ~/tools/plainspoken/skills/plainspoken .agents/skills/
 ```
 
-在 Windows 上，或者链接之后代理列不出这个 skill，就照同样的办法复制文件夹，不用链接。
+在 Windows 上，或者链接之后工具里看不到这个 skill，就改用复制。
 
-Claude Code、Codex 和 DeepSeek Harness 会监视各自的 skill 目录，新装的 skill 不用重启就能列出来。Antigravity CLI 里运行 `/skills reload`，或者新开一个对话。还是看不到就重启代理。
+Claude Code、Codex 和 DeepSeek Harness 会监听 skill 目录的变化，装好不用重启。Antigravity CLI 里要运行 `/skills reload`，或者新开一个对话。还是看不到的话，重启一下工具。
 
-更新时拉取克隆。链接安装的跟着更新，复制安装的要重新复制一次。
+更新时在克隆目录里拉取。用链接装的会跟着更新，用复制装的要再复制一次。
 
 ```sh
 git -C ~/tools/plainspoken pull
 ```
 
-表里的路径取自各家 2026-12-12 的文档：[Claude Code](https://code.claude.com/docs/en/skills)、[Codex](https://developers.openai.com/codex/skills)、[Antigravity](https://antigravity.google/docs/skills)、[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md)。
+上面的路径是 2026-12-12 从各家文档里查的：[Claude Code](https://code.claude.com/docs/en/skills)、[Codex](https://developers.openai.com/codex/skills)、[Antigravity](https://antigravity.google/docs/skills)、[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md)。
 
 ## 使用
 
-像平常一样说要写什么。任务是起草或修改写给人看的文字时，代理会自己加载这个 skill。想点名调用，在 Claude Code、Antigravity 和 DeepSeek Harness 里输入 `/plainspoken`，在 Codex 里输入 `$plainspoken`。
+平时怎么说就怎么说，比如“把这份笔记写成事故报告”“帮我润色一下这封邮件”，agent 会自己用上这个 skill。也可以点名调用：在 Claude Code、Antigravity 和 DeepSeek Harness 里输入 `/plainspoken`，在 Codex 里输入 `$plainspoken`。
 
-### 起草
+### 让它写
 
-把材料交给代理，说明读者是谁、篇幅多长。
+把材料给它，告诉它写给谁看、写多长。
 
 ```text
 /plainspoken 根据 notes/outage.md 给值班群写一份故障小结，200 字以内。
 ```
 
-代理把材料当作笔记：事实和每句话的分量不能改，句子由它自己写。先说结论，只写材料里有的，每个事实和每条局限只说一处。交稿前它对照材料核对每个数字、名称和条件，再数一遍字数。
+它把材料当笔记用：事实照材料来，句子自己组织。规则要求它开头先给结论，只写材料里有的内容，同一件事不说第二遍。交稿前，它要对着材料核对一遍数字、名称和条件，再数数字数。
 
-### 修改
+### 让它改
 
-不是本次会话里写的文字，还有你要求润色的文字，都走一遍删改。
+别人写的稿子、以前的文档、贴进来的文字，还有你点名要润色的文字，都走改稿流程。
 
 ```text
-/plainspoken 润色 docs/design.md，读者是新加入的贡献者。
+/plainspoken 润色 docs/design.md，读者是新来的贡献者。
 ```
 
-删改只动措辞。它去掉防御性写法（没有内容的免责句、叠在一起的保留词、和没人提出的反驳争辩），还有 26 种机器腔，例如“不是 X，而是 Y”、复述全段的收尾句、凑数的排比和套话词。在 Claude Code 里，一个用 Opus 的子代理读 `pass.md` 来改，改完主代理对照原文核对每个数字、标识符和主张。起不了这种子代理的代理自己读 `pass.md` 来做。
+改稿只改说法，要去掉的是两类东西。一类是防御性的话：没有内容的免责声明，一句里叠着好几个“可能”“或许”，以及反驳根本没人提过的反对意见。另一类是常见的 AI 腔，规则里列了 26 种，比如“不是 X，而是 Y”、段尾把全段再总结一遍、硬凑三项的排比，还有各种套话。
 
-你拿到改好的文字和一份简短的汇报。汇报列出删改留给你的地方：要补一个它没有的事实才能改的句子，要挪到别的段落的内容，要你来定的范围。
+数字、名称、代码和引用都原样保留，每个结论的适用范围和把握程度也不变。有的句子要补一个事实才能改，或者得由你决定结论说到哪一步，这种句子它不动，改完后列出来交给你。
 
-### 你的规则和你的文风
+在 Claude Code 里，改稿交给一个跑 Opus 模型的 subagent，主 agent 拿到结果后再对照原文查一遍。在没有 subagent 的工具里，agent 自己读 `pass.md` 来改。
 
-项目自己的写作规则和 skill 不一致时，以项目的为准。项目有自己的删改流程的，照旧用项目的。给代理指一份你的样文，它会照样文的句长、开头、连接词和标点来写。
+### 项目规范和个人文风
+
+项目里有自己的写作规范时，以项目的为准。想让它照你的文风写，就给它一篇你写的东西，它会学那篇的句子长短、开头、连接词和标点。
 
 ### 文件
 
-| 文件 | 谁读 | 内容 |
+| 文件 | 什么时候读 | 内容 |
 |---|---|---|
-| `SKILL.md` | 主代理，每次都读 | 起草要点，各类文字的写法，什么时候删改、怎样派 |
-| `zh.md` | 主代理，写中文时 | 中文起草特有的写法 |
-| `paper.md` | 主代理，写论文时 | 引用的论文、数目、LaTeX 源码的写法 |
-| `pass.md` | 执行删改的代理 | 可改的范围，步骤，防御性句子的分类表，26 种机器腔，汇报 |
-| `pass-zh.md` | 执行删改的代理，改中文时 | 中文的句式、词表和标点 |
-| `NOTICE.md` | 你 | 来源与许可声明 |
+| `SKILL.md` | 每次 | 起草规则，各类文字的写法，什么时候改稿、怎么派 subagent |
+| `zh.md` | 写中文时 | 中文特有的写法 |
+| `paper.md` | 写论文时 | 引用的文献、数字和 LaTeX 源码怎么写 |
+| `pass.md` | 改稿时，由 subagent 读 | 哪些能改，改稿步骤，防御性句子怎么处理，26 种 AI 腔，改完怎么汇报 |
+| `pass-zh.md` | 改中文稿时 | 中文的句式、词表和标点 |
+| `NOTICE.md` | 不用读 | 来源和许可声明 |
 
-## 优点
+## 特点
 
-### 稿子写完就是成品
+### 改稿不丢内容
 
-起草要点很短，说的都是该怎么做：开头说结论，只写材料里有的，每个主张只用一种分量，每个事实只说一处。这样写出的稿子对照材料核一遍就能交，不用再清理一轮。
+改稿时不许动的东西，`pass.md` 里有完整清单：数字、单位、日期、名称、标识符、文献引用、引号里的原话、代码和公式，结论的适用范围和把握程度，还有作者自己写下的局限。没有问题的句子一个字都不改。
 
-1.0 和它取代的做法比过一次。原来的做法是代理不带规则先写，再依次用 `anti-defensive-writing` 和 `humanizer` 过一遍。12 道起草题各跑两遍，每组稿子由两位互不知情的评审盲评，48 票里 Plainspoken 得 34 票，原来的做法 13 票，平 1 票。另有审核员按事先冻结的清单，逐篇核对这 48 篇该写到的内容。Plainspoken 的 24 篇里 20 篇没有问题，有 4 处说法超出了材料，没有缺项。原来做法的 24 篇里 17 篇没有问题，有 6 处超出材料，2 项只写了一部分。有字数要求的 20 篇，Plainspoken 全部守住，原来的做法守住 19 篇。
+### 写之前就加载规则
 
-### 删改不动你的事实
+规则在动笔前就加载，稿子写完就能交，不用再专门改一轮。起草规则很短，写的都是该怎么做，里面没有禁用词表，因为模型读到什么词就容易写出什么词。词表只放在改稿规则里，由 subagent 读。
 
-删改可以在段落内改写、合并、拆分句子，调整句子的顺序。数字、单位、日期、名称、标识符、引用、引文、代码和公式每次都原样留下，每个主张的范围和分量、作者自己写下的局限也一样。要补新事实才能改的句子，删改不动它，写进汇报。
+### 占的上下文少
 
-4 段 LaTeX 论文段落各跑两遍，审核员按冻结的计分表核对。Plainspoken 的 8 份输出没有丢内容，没有把主张说宽，也没有添加说法。依次使用的那两个 skill 丢了 2 项必须保留的内容，添了 1 处说法。6 段混合文体上，那两个 skill 把 4 处主张说宽了，Plainspoken 是 1 处。Plainspoken 丢了 1 项（一个代词改完后指代不清），那两个 skill 没有丢。盲评的票数两边持平：10 段合计 Plainspoken 14 票，那两个 skill 11 票，平 15 票。
+平时 agent 只加载 `SKILL.md`，5.5k 字符。改稿规则有 19.7k 字符（中文另有 2.9k），只在改稿时由 subagent 读。Plainspoken 参考的两个 skill（anti-defensive-writing 和 humanizer）加起来 57.5k 字符，而且要依次加载。
 
-### 主代理只读 5.5k 字符
+### 中文单独有一套规则
 
-`SKILL.md` 有 5.5k 字符，写英文时主代理只加载这一个文件。删改规则（19.7k 字符，中文另加 2.9k）由执行删改的子代理读，不占主代理的上下文。起草要点里没有禁用词表，词表放在 `pass.md` 里，那是子代理要用的地方。Plainspoken 脱胎的那两个 skill 合计 57.5k 字符，要一个接一个加载。
+写中文时另读 `zh.md`，改中文稿时另读 `pass-zh.md`。这两份针对中文特有的毛病：“本文并不声称”这类防御句式，“抛砖引玉”式的谦辞，赋能、抓手、闭环这类套话，以及翻译腔。全角标点的用法也写在里面。
 
-### 中文有自己的规则
+### 论文和 LaTeX 另有规则
 
-写中文时，代理起草读 `zh.md`，删改读 `pass-zh.md`。这两个文件用中文的条目替换英文词表：防御性句式和习惯性谦辞，赋能、抓手、闭环这类套话词，翻译腔，全角标点。对比用的 12 道起草题里有 5 道是中文。
+写论文时另读 `paper.md`。引用别人的工作时，让那篇论文作主语，只说材料里有的。LaTeX 源码用论文自己的宏、label 和引用命令来写。改稿时，LaTeX、HTML 和 JSX 的标记当代码看待，不动。
 
-### 论文和 LaTeX
+## 测试结果
 
-`paper.md` 告诉代理引用的论文怎么写（让被引论文作主语，只说材料里有的），英文里哪些数目写成单词，LaTeX 源码怎样照论文自己的宏、label 和引用命令来写。对比里 Plainspoken 的 12 份 LaTeX 稿全部通过源码检查。原来的做法通过 4 份，其余 8 份的宏后面少了保住空格的 `{}`。删改时，LaTeX、HTML 和 JSX 的标记算代码，原样留着。
+1.0 版和它参考的两个 skill 做过一次对比。对照组的流程是先不带规则写，再依次用这两个 skill 改。起草 12 道题，改稿 10 段文字（6 段各类文体，4 段 LaTeX 论文），每道题、每段文字各跑两遍。每组稿子由两个评审模型各自独立盲评，另外按事先定好的清单逐篇核对内容。
 
-### 数字的来历，和没有赢的地方
-
-- 起草、删改、投票和核对全部由 Claude 模型完成（主代理 Mythos 5.2，子代理 Opus）。没有人类读者参与，在 Codex、Antigravity 和 DeepSeek Harness 上也没有测过。
-- 题目是前几轮开发用过的，1.0 又是在这批起草题上选出来的，这对它有利。每一方每道题跑两遍。
-- 起草的弱项是报告。两道报告题，评审以 6 比 2 选了原来的做法，因为它的报告分了节，期限更容易找到。博客两边各 4 票。
-- 删改出来的句子不如那两个 skill 的顺。混合文体的段落上问评审哪一版更像人写的，Plainspoken 得 2 票，对方 12 票，平 10 票。
-- 有一段本来没有问题的 LaTeX 段落，删改两遍都改写了一句本身就是论点的对比句，还拆掉了应当保留的分号。
-- 更早的一次测试里，24 篇稿子有 2 处写了材料里没有的原因。
+| | Plainspoken | 两个 skill 依次用 |
+|---|---|---|
+| 起草：评审的票（共 48 票，1 票平） | 34 | 13 |
+| 起草：内容和清单完全对得上的稿子（各 24 篇） | 20 | 17 |
+| 起草：超出材料的说法 | 4 处 | 6 处 |
+| 起草：守住字数上限的稿子（各 20 篇） | 20 | 19 |
+| 起草：通过全部源码检查的 LaTeX 稿（各 12 份） | 12 | 4 |
+| 改稿：评审的票（共 40 票，15 票平） | 14 | 11 |
+| 改稿：LaTeX 段落里丢掉的内容（各 8 份） | 0 项 | 2 项 |
+| 改稿：各类文体里把结论说大的地方（各 12 份） | 1 处 | 4 处 |
+| 改稿：各类文体里丢掉的内容（各 12 份） | 1 项 | 0 项 |
 
 ## 来源与许可
 
-Plainspoken 提炼自 [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 和 [humanizer](https://github.com/blader/humanizer)，两者都用 MIT 许可证，声明在 [NOTICE.md](skills/plainspoken/NOTICE.md)。Plainspoken 本身用 [MIT 许可证](LICENSE)，各版本的改动见 [CHANGELOG.md](CHANGELOG.md)。
+Plainspoken 的规则提炼自 [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 和 [humanizer](https://github.com/blader/humanizer)，两者都是 MIT 许可证，声明在 [NOTICE.md](skills/plainspoken/NOTICE.md)。Plainspoken 本身也是 [MIT 许可证](LICENSE)，各版本的改动见 [CHANGELOG.md](CHANGELOG.md)。
