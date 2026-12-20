@@ -14,7 +14,7 @@ Two examples of a revision, from the rule files:
 >
 > becomes: The patch reduces peak memory in both workloads we ran.
 
-The skill is a folder with a `SKILL.md`, the format that Claude Code, Codex, Antigravity and DeepSeek Harness all load. This is version 1.0, released under the MIT License.
+The skill is a folder with a `SKILL.md`, the format that Claude Code, Codex, Antigravity and DeepSeek Harness all load. This is version 1.1, released under the MIT License.
 
 ## Install
 

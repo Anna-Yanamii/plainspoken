@@ -14,7 +14,7 @@ Plainspoken 是一个写作 skill，给 Claude Code、Codex、Antigravity、Deep
 >
 > 改为：证据表明，在这些案例中 X 会影响 Y。
 
-当前版本 1.0，MIT 许可证。
+当前版本 1.1，MIT 许可证。
 
 ## 安装
 

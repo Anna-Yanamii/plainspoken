@@ -3,7 +3,7 @@ name: plainspoken
 description: Draft or revise prose people will read, in English or Chinese, such as reports, papers, blog posts, web and interface copy, emails and docs. Also for making a draft more direct or less AI-sounding.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Plainspoken
