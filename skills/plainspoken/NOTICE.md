@@ -2,10 +2,10 @@
 
 Plainspoken began as a wording-pass card for revising English LaTeX papers and was widened to drafting and revising reports, emails, documentation and page copy in English and Chinese. The card and this skill are distilled from two MIT-licensed skills, whose notices follow:
 
-- `anti-defensive-writing`, https://github.com/Kiterlin/anti-defensive-writing, commit `f516147`. The Chinese files (`zh.md`, `pass-zh.md`) draw on its Chinese half.
+- `anti-defensive-writing`, https://github.com/Kiterlin/anti-defensive-writing, commit `f516147`. The Chinese-language files under `zh/` draw on its Chinese half.
 - `humanizer`, https://github.com/blader/humanizer, v4.0.0 (`b48c832`), with the later additions in `a32f244`.
 
-The drafting rules in `SKILL.md` also use two textbook principles of clear prose: characters as subjects and actions as verbs, and old information before new (Joseph M. Williams, *Style: Lessons in Clarity and Grace*; George D. Gopen and Judith A. Swan, "The Science of Scientific Writing", *American Scientist*, 1990).
+The drafting rules in `en/draft.md` and `zh/draft.md` also use two textbook principles of clear prose: characters as subjects and actions as verbs, and old information before new (Joseph M. Williams, *Style: Lessons in Clarity and Grace*; George D. Gopen and Judith A. Swan, "The Science of Scientific Writing", *American Scientist*, 1990).
 
 Plainspoken itself is released under the MIT License in the `LICENSE` file at the root of its repository.
 

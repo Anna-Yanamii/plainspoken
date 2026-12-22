@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0 (2026-12-22)
+
+Development version v8.0. The files under `en/` and `zh/` are unchanged, and `SKILL.md` differs only in the `license` and `metadata.version` lines of its front matter.
+
+**If you installed by copying, delete the old folder before you copy the new one.** Files have moved, and the old ones would stay behind.
+
+- The rules are split by language and by kind of text. `SKILL.md` now says which files to read: usually a general card and one for the kind of text, under `en/` or `zh/`. `zh.md` and `paper.md` are gone. `pass.md` and `pass-zh.md` are now in `zh/`, and English has its own `en/pass.md`.
+- Drafting has cards for research papers, reports and emails in both languages, for rebuttals in English, and for READMEs, documentation, essays and interface copy in Chinese.
+- The English pass has two new sections. One repairs overloaded sentences, unclear references and imprecise statistical wording in papers, reports and rebuttals. The other covers rebuttals: it cuts repeated thanks and pleas for a higher score, and keeps what is done apart from what is planned.
+- The English pass also cuts an opening that only says how important a field is, and keeps an opening with a figure, a cited finding or the gap the text addresses.
+- The Chinese pass is the one from 1.1, word for word. A rewritten one was tested and did no better.
+
 ## 1.1 (2026-12-19)
 
 Development version v7.12a. The drafting rules are those of 1.0: `zh.md` and `paper.md` are unchanged, and `SKILL.md` differs only in its version number. The pass in `pass.md` and `pass-zh.md` has three changes.

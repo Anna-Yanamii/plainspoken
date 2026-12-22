@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-Plainspoken 是一个写作 skill，给 Claude Code、Codex、Antigravity、DeepSeek Harness 这类编程 agent 用。装上之后，agent 写报告、论文、文档、邮件、博客、网页和界面文字时有话直说。替你改稿时，它去掉防御性的话和 AI 腔，只改说法，数字、结论和适用范围都不动。中文和英文各有一套规则。
+Plainspoken 是一个写作 skill，给 Claude Code、Codex、Antigravity、DeepSeek Harness 这类编程 agent 用。装上之后，agent 写报告、论文、审稿回复、文档、邮件、博客、网页和界面文字时有话直说。替你改稿时，它去掉防御性的话和 AI 腔，只改说法，数字、结论和适用范围都不动。中文和英文各有一套规则。
 
 规则文件里举的两个改稿例子：
 
@@ -14,7 +14,7 @@ Plainspoken 是一个写作 skill，给 Claude Code、Codex、Antigravity、Deep
 >
 > 改为：证据表明，在这些案例中 X 会影响 Y。
 
-当前版本 1.1，MIT 许可证。
+当前版本 2.0，MIT 许可证。
 
 ## 安装
 
@@ -31,7 +31,7 @@ git clone https://github.com/Anna-Yanamii/plainspoken.git ~/tools/plainspoken
 | Antigravity | `~/.gemini/config/skills/plainspoken` | `.agents/skills/plainspoken` |
 | DeepSeek Harness | `~/.agents/skills/plainspoken` 或 `~/.dsh/skills/plainspoken` | `.agents/skills/plainspoken` 或 `.dsh/skills/plainspoken` |
 
-不管链接还是复制，都要用整个文件夹，文件夹名保持 `plainspoken`，因为 `SKILL.md` 会让 agent 读同目录下的其他文件。Codex 和 DeepSeek Harness 都读 `~/.agents/skills`，链接一次两边都能用。
+不管链接还是复制，都要用整个文件夹，文件夹名保持 `plainspoken`，因为 `SKILL.md` 会让 agent 去读 `zh/` 和 `en/` 里的文件。Codex、DeepSeek Harness、Antigravity 的 App 和 CLI 都读 `~/.agents/skills`，链接一次都能用。Antigravity IDE 的文档没有列这个目录，用表里那个。
 
 ```sh
 # Claude Code
@@ -58,13 +58,13 @@ cp -r ~/tools/plainspoken/skills/plainspoken .agents/skills/
 
 Claude Code、Codex 和 DeepSeek Harness 会监听 skill 目录的变化，装好不用重启。Antigravity CLI 里要运行 `/skills reload`，或者新开一个对话。还是看不到的话，重启一下工具。
 
-更新时在克隆目录里拉取。用链接装的会跟着更新，用复制装的要再复制一次。
+更新时在克隆目录里拉取。用链接装的会跟着更新。用复制装的，先删掉旧文件夹再复制一次，因为 2.0 版挪动了文件，旧文件会留在里面。
 
 ```sh
 git -C ~/tools/plainspoken pull
 ```
 
-上面的路径是 2026-12-12 从各家文档里查的：[Claude Code](https://code.claude.com/docs/en/skills)、[Codex](https://developers.openai.com/codex/skills)、[Antigravity](https://antigravity.google/docs/skills)、[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md)。
+上面的路径是 2026-12-22 从各家文档里查的：[Claude Code](https://code.claude.com/docs/en/skills)、[Codex](https://learn.chatgpt.com/docs/build-skills)、[Antigravity](https://antigravity.google/docs/skills)、[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md)。
 
 ## 使用
 
@@ -88,11 +88,11 @@ git -C ~/tools/plainspoken pull
 /plainspoken 润色 docs/design.md，读者是新来的贡献者。
 ```
 
-改稿只改说法，要去掉的是两类东西。一类是防御性的话：没有内容的免责声明，一句里叠着好几个“可能”“或许”，以及反驳根本没人提过的反对意见。另一类是常见的 AI 腔，规则里列了 26 种，比如“不是 X，而是 Y”、段尾把全段再总结一遍、硬凑三项的排比，还有各种套话。
+改稿只改说法，要去掉的是两类东西。一类是防御性的话：没有内容的免责声明，一句里叠着好几个“可能”“或许”，以及反驳根本没人提过的反对意见。另一类是常见的 AI 腔，规则里列了 26 种，比如“不是 X，而是 Y”、段尾把全段再总结一遍、硬凑三项的排比，还有各种套话。改英文的论文、报告和审稿回复时，还会修塞得太满的句子、不清楚的指代和不准确的统计说法。
 
 数字、名称、代码和引用都原样保留，每个结论的适用范围和把握程度也不变。有的句子要补一个事实才能改，或者得由你决定结论说到哪一步，这种句子它不动，改完后列出来交给你。
 
-在 Claude Code 里，改稿交给一个跑 Opus 模型的 subagent，主 agent 拿到结果后再对照原文查一遍。在没有 subagent 的工具里，agent 自己读 `pass.md` 来改。
+在 Claude Code 里，改稿交给一个跑 Opus 模型的 subagent，主 agent 拿到结果后再对照原文查一遍。在没有 subagent 的工具里，agent 自己读改稿规则来改。
 
 ### 项目规范和个人文风
 
@@ -102,18 +102,19 @@ git -C ~/tools/plainspoken pull
 
 | 文件 | 什么时候读 | 内容 |
 |---|---|---|
-| `SKILL.md` | 每次 | 起草规则，各类文字的写法，什么时候改稿、怎么派 subagent |
-| `zh.md` | 写中文时 | 中文特有的写法 |
-| `paper.md` | 写论文时 | 引用的文献、数字和 LaTeX 源码怎么写 |
-| `pass.md` | 改稿时，由 subagent 读 | 哪些能改，改稿步骤，防御性句子怎么处理，26 种 AI 腔，改完怎么汇报 |
-| `pass-zh.md` | 改中文稿时 | 中文的句式、词表和标点 |
+| `SKILL.md` | 每次 | 哪种文字读哪几张卡片，什么时候改稿、怎么派 subagent |
+| `zh/draft.md`、`en/draft.md` | 起草时 | 通用的起草规则。中文随笔和界面文字不读它，只读自己那张卡片 |
+| `zh/` 里的其他卡片 | 写对应的中文时 | 论文、报告、README、文档、邮件、随笔、界面文字 |
+| `en/` 里的其他卡片 | 写对应的英文时 | 论文、审稿回复、报告、邮件 |
+| `zh/pass.md`、`zh/pass-zh.md` | 改中文稿时，由 subagent 读 | 前一个写哪些能改、改稿步骤、防御性句子怎么处理、26 种 AI 腔和怎么汇报，后一个写中文的句式、词表和标点 |
+| `en/pass.md` | 改英文稿时，由 subagent 读 | 同样的内容，另有论文和审稿回复的专用规则 |
 | `NOTICE.md` | 不用读 | 来源和许可声明 |
 
 ## 特点
 
 ### 改稿不丢内容
 
-改稿时不许动的东西，`pass.md` 里有完整清单：数字、单位、日期、名称、标识符、文献引用、引号里的原话、代码和公式，结论的适用范围和把握程度，还有作者自己写下的局限。没有问题的句子一个字都不改。
+改稿时不许动的东西，`zh/pass.md` 和 `en/pass.md` 里都有完整清单：数字、单位、日期、名称、标识符、文献引用、引号里的原话、代码和公式，结论的适用范围和把握程度，还有作者自己写下的局限。没有问题的句子一个字都不改。
 
 ### 写之前就加载规则
 
@@ -121,17 +122,33 @@ git -C ~/tools/plainspoken pull
 
 ### 占的上下文少
 
-平时 agent 只加载 `SKILL.md`，5.5k 字符。改稿规则有 19.7k 字符（中文另有 2.9k），只在改稿时由 subagent 读。Plainspoken 参考的两个 skill（anti-defensive-writing 和 humanizer）加起来 57.5k 字符，而且要依次加载。
+起草时 agent 先读 `SKILL.md`，2.0k 字符，再按语言和文体读一两张卡片，中文共 0.4k 到 2.2k 字符，英文共 3.5k 到 7.9k。改稿规则中文 24.0k 字符，英文 34.9k，只在改稿时由 subagent 读。Plainspoken 参考的两个 skill（anti-defensive-writing 和 humanizer）加起来 57.5k 字符，而且要依次加载。
 
 ### 中文单独有一套规则
 
-写中文时另读 `zh.md`，改中文稿时另读 `pass-zh.md`。这两份针对中文特有的毛病：“本文并不声称”这类防御句式，“抛砖引玉”式的谦辞，赋能、抓手、闭环这类套话，以及翻译腔。全角标点的用法也写在里面。
+写中文时读 `zh/` 里的卡片，改中文稿时读 `zh/pass.md` 和 `zh/pass-zh.md`。它们针对中文特有的毛病：“本文并不声称”这类防御句式，“抛砖引玉”式的谦辞，赋能、抓手、闭环这类套话，以及翻译腔。全角标点的用法也写在里面。
 
-### 论文和 LaTeX 另有规则
+### 论文、审稿回复和 LaTeX 另有规则
 
-写论文时另读 `paper.md`。引用别人的工作时，让那篇论文作主语，只说材料里有的。LaTeX 源码用论文自己的宏、label 和引用命令来写。改稿时，LaTeX、HTML 和 JSX 的标记当代码看待，不动。
+写论文时另读 `zh/paper.md` 或 `en/paper.md`。引用别人的工作时按主题归纳，每个方法、条件和数字都写明出自哪一篇，只说材料里有的。英文审稿回复另读 `en/rebuttal.md`：逐条直接回答，分清论文里已经有的、这次补做的和打算改的。LaTeX 源码用论文自己的宏、label 和引用命令来写。改稿时，LaTeX、HTML 和 JSX 的标记当代码看待，不动。
 
 ## 测试结果
+
+### 2.0 版对 1.1 版
+
+22 道起草题，中英文都有，另有 12 段英文改稿，每道题、每段文字各跑三遍。一个评审模型盲评，每对稿子正着、反着各读一遍。每篇稿子由两位审核员按事先定好的清单各核一遍，有分歧的由第三位裁定。中文改稿的规则和 1.1 版相同，没有列进来。
+
+| | 2.0 | 1.1 |
+|---|---|---|
+| 起草：评审的票（共 132 票，2 票平） | 92 | 38 |
+| 起草：哪篇更像人写的（共 132 票，1 票平） | 92 | 39 |
+| 起草：内容和清单完全对得上的稿子（各 66 篇） | 56 | 50 |
+| 起草：超出材料的说法 | 3 处 | 5 处 |
+| 英文改稿：评审的票（共 72 票，10 票平） | 35 | 27 |
+| 英文改稿：该改没改的地方（各 36 份） | 10 处 | 26 处 |
+| 英文改稿：丢掉、说大或多加的内容（各 36 份） | 6 处 | 10 处 |
+
+### 1.0 版对它参考的两个 skill
 
 1.0 版和它参考的两个 skill 做过一次对比。对照组的流程是先不带规则写，再依次用这两个 skill 改。起草 12 道题，改稿 10 段文字（6 段各类文体，4 段 LaTeX 论文），每道题、每段文字各跑两遍。每组稿子由两个评审模型各自独立盲评，另外按事先定好的清单逐篇核对内容。
 
